@@ -1,0 +1,94 @@
+[gd_scene load_steps=9 format=3 uid="uid://b85y7ws6pes7l"]
+
+[ext_resource type="Script" uid="uid://x1tb8mamxu8t" path="res://title_screen.gd" id="1_v6p8y"]
+[ext_resource type="Texture2D" uid="uid://dcmyhskhxy0ie" path="res://ChatGPT Image Oct 28, 2025, 03_32_00 PM.png" id="2_ig5kc"]
+[ext_resource type="FontFile" uid="uid://dqxgw8845lyme" path="res://GrapeSoda.ttf" id="3_05l2w"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hafda"]
+texture = ExtResource("2_ig5kc")
+modulate_color = Color(0.55495375, 0.5549537, 0.5549537, 1)
+
+[sub_resource type="Theme" id="Theme_ak2if"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tpml5"]
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqemp"]
+
+[sub_resource type="Theme" id="Theme_013yr"]
+
+[node name="Title Screen" type="Control"]
+layout_mode = 3
+anchor_right = 0.90300006
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_right = 152.7439
+offset_bottom = 82.0
+script = ExtResource("1_v6p8y")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_hafda")
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.5
+offset_top = -110.0
+offset_right = 86.5
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ak2if")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_tpml5")
+text = "Start"
+
+[node name="QuitButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.5
+offset_top = 81.0
+offset_right = 89.5
+offset_bottom = 144.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_ak2if")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jqemp")
+text = "Quit"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -18.5
+offset_top = 82.0
+offset_right = 21.5
+offset_bottom = 105.0
+grow_horizontal = 2
+theme = SubResource("Theme_013yr")
+theme_override_fonts/font = ExtResource("3_05l2w")
+theme_override_font_sizes/font_size = 40
+text = "Basement dwellers or Sum"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
